@@ -1,40 +1,24 @@
-// content.js = the thin glue. It runs inside every web page and does 3 jobs:
-//   1. load our Rust
-//   2. show a hello message
-//   3. pass key presses to Rust
+// Runs inside every web page. Loads the Rust code and passes key presses to it.
 
-// Loading takes a moment, so this is an async function:
-// `await` means "wait here until it's finished".
+// Loads the Rust code, says hello, then starts listening for keys.
 async function start() {
-  // wasm_bindgen comes from pkg/crabfox.js, the file wasm-pack makes.
-  // Calling it loads the compiled Rust. After that, our Rust functions
-  // are available as wasm_bindgen.greeting(...) and so on.
+  // wasm_bindgen comes from pkg/crabfox.js, which wasm-pack generates.
   const rustFile = browser.runtime.getURL("pkg/crabfox_bg.wasm");
   await wasm_bindgen({ module_or_path: rustFile });
 
-  // location.hostname = the site's name, like "github.com".
   showHello(wasm_bindgen.greeting(location.hostname));
 
-  // Every time a key is pressed, run onKey.
-  // `true` = we get the key before the website does.
+  // true = see the key before the website does.
   window.addEventListener("keydown", onKey, true);
 }
 
+// Scrolls the page if Rust says this key scrolls.
 function onKey(event) {
-  // event.key = the key's name: "j", "k", "J", "Enter"...
-
-  // YOUR TURN (3 of 3): ask Rust how far to scroll for this key,
-  // and save the answer in a variable called `amount`.
-  //
-  // Example with the same shape (from start() above, saved in a variable):
-  //     const message = wasm_bindgen.greeting(location.hostname);
   const amount = wasm_bindgen.scroll_amount(event.key)
 
-  // Rust's None becomes `undefined` in JavaScript.
-  // So this means "not our key: stop here and leave it alone".
+  // Not a scroll key, so leave it for the website.
   if (amount === undefined) return;
 
-  // Rust's Some(60) becomes plain 60. Scroll by 0 sideways, `amount` down.
   window.scrollBy(0, amount);
 }
 

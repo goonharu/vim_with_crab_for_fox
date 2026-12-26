@@ -1,16 +1,12 @@
-# Cargo.toml = the project's ID card: its name, plus the libraries it needs.
-
 [package]
 name = "crabfox"
 version = "0.1.0"
 edition = "2024"
 
 [lib]
-# What kind of file should Rust produce?
-#   cdylib = something non-Rust programs can load. This becomes our .wasm file.
-#   rlib   = a normal Rust library, so other Rust code (like tests) can use it.
+# cdylib builds the .wasm file for Firefox, rlib lets other Rust code use this.
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# The translator between Rust and JavaScript. We start using it in step 3.
+# Connects Rust and JavaScript.
 wasm-bindgen = "0.2"
