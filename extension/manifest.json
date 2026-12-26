@@ -1,0 +1,29 @@
+{
+  // manifest.json = the extension's ID card. Firefox reads this first.
+  "manifest_version": 3,
+  "name": "Crabfox",
+  "version": "0.1.0",
+  "description": "Keyboard browsing, powered by Rust.",
+
+  // Content scripts = files Firefox runs inside web pages.
+  // Order matters: crabfox.js (made by wasm-pack) must load before content.js.
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["pkg/crabfox.js", "content.js"]
+    }
+  ],
+
+  // Allows our script to load the compiled Rust from inside a web page.
+  "web_accessible_resources": [
+    {
+      "resources": ["pkg/crabfox_bg.wasm"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  // Firefox wants every extension to have its own unique id.
+  "browser_specific_settings": {
+    "gecko": { "id": "crabfox@goon" }
+  }
+}

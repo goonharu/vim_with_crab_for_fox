@@ -1,0 +1,4 @@
+# Files the computer can rebuild, so git doesn't need to save them.
+/target
+/extension/pkg
+.DS_Store
